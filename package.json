@@ -1,0 +1,43 @@
+{
+  "name": "banglavoyage",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "db:setup": "node server/ensure-sqlite.mjs && prisma generate && prisma db push",
+    "dev": "npm run db:setup && node server.js",
+    "build": "prisma generate && vite build",
+    "start": "npm run db:setup && node server.js --production",
+    "lint": "node scripts/check-js.mjs",
+    "test": "node --test src/utils/tripOptimizer.test.js src/utils/navigationHistory.test.js src/utils/foodFilters.test.js src/utils/plannerFilters.test.js tests/admin-content.test.mjs tests/place-photo-import.test.mjs tests/language-corrections.test.mjs",
+    "test:integration": "node --test tests/api.test.mjs",
+    "db:studio": "prisma studio",
+    "admin:setup": "npm run db:setup && node scripts/setup-admin.mjs"
+  },
+  "dependencies": {
+    "@tailwindcss/vite": "^4.1.13",
+    "@vitejs/plugin-react": "^4.7.0",
+    "bcryptjs": "^3.0.3",
+    "cookie-parser": "^1.4.7",
+    "dotenv": "^17.2.3",
+    "express": "^4.21.2",
+    "jsonwebtoken": "^9.0.3",
+    "leaflet": "^1.9.4",
+    "lucide-react": "^0.546.0",
+    "motion": "^12.23.24",
+    "react": "^19.0.1",
+    "react-dom": "^19.0.1",
+    "vite": "^6.4.0",
+    "xlsx": "^0.18.5",
+    "@prisma/client": "6.19.0"
+  },
+  "devDependencies": {
+    "autoprefixer": "^10.4.21",
+    "esbuild": "^0.25.0",
+    "tailwindcss": "^4.1.13",
+    "prisma": "6.19.0"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  }
+}
